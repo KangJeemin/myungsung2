@@ -106,6 +106,14 @@ export default function Navbar() {
 
           <li>
             <Link
+              href="/company"
+              style={{ color: isProductsPage ? 'var(--text-primary)' : (isGrewCampaignPage ? (scrolled ? 'var(--text-primary)' : '#ffffff') : (scrolled ? 'var(--text-primary)' : '#ffffff')) }}
+            >
+              {t('nav.company')}
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/products"
               style={{ color: isProductsPage ? 'var(--text-primary)' : (isGrewCampaignPage ? (scrolled ? 'var(--text-primary)' : '#ffffff') : (scrolled ? 'var(--text-primary)' : '#ffffff')) }}
             >

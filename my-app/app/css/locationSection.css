@@ -63,6 +63,11 @@
         right: 15%;
     }
 
+    .poland-marker {
+        top: 22%;
+        left: 52%;
+    }
+
     .hungary-marker {
         top: 25%;
         left: 45%;
@@ -114,6 +119,19 @@
 
 .location-marker:hover .hungary-info {
     transform: translateX(-5px) !important;
+}
+
+/* Poland marker - info box below the pin */
+.poland-info {
+    top: 50px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    min-width: 210px !important;
+    width: 210px !important;
+}
+
+.location-marker:hover .poland-info {
+    transform: translateX(-50%) translateY(5px) !important;
 }
 
 /* Hungary Manager Section - Business Card Style */

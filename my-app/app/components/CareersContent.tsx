@@ -14,19 +14,7 @@ export default function CareersContent() {
                 </div>
 
                 <ul className="talent-list">
-                    <li className="talent-item">
-                        <div className="talent-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 14l9-5-9-5-9 5 9 5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M12 14v7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        </div>
-                        <h3 className="talent-title">{t('careers.talent.item1.title')}</h3>
-                        <p className="talent-desc">
-                            {t('careers.talent.item1.desc')}
-                        </p>
-                    </li>
+
 
                     <li className="talent-item">
                         <div className="talent-icon">
@@ -69,18 +57,7 @@ export default function CareersContent() {
                         </p>
                     </li>
 
-                    <li className="talent-item">
-                        <div className="talent-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        </div>
-                        <h3 className="talent-title">{t('careers.talent.item5.title')}</h3>
-                        <p className="talent-desc">
-                            {t('careers.talent.item5.desc')}
-                        </p>
-                    </li>
+
                 </ul>
 
                 {/* Job Site Buttons */}

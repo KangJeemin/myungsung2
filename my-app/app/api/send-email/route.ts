@@ -1,10 +1,19 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const apiKey = process.env.RESEND_API_KEY;
-const resend = new Resend(apiKey);
-
 export async function POST(request: Request) {
+  const apiKey = process.env.RESEND_API_KEY;
+
+  if (!apiKey) {
+    console.error('RESEND_API_KEY is not defined');
+    return NextResponse.json(
+      { error: '서버 설정 오류: 이메일 서비스 키가 없습니다.' },
+      { status: 500 }
+    );
+  }
+
+  const resend = new Resend(apiKey);
+
   try {
     const body = await request.json();
     const { name, email, phone, message } = body;
@@ -123,17 +132,17 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { 
-        success: true, 
+      {
+        success: true,
         message: '문의가 성공적으로 전송되었습니다.',
-        data 
+        data
       },
       { status: 200 }
     );
   } catch (error) {
     console.error('이메일 전송 오류:', error);
     return NextResponse.json(
-      { 
+      {
         error: '이메일 전송 중 오류가 발생했습니다. 다시 시도해주세요.',
         details: error instanceof Error ? error.message : '알 수 없는 오류'
       },

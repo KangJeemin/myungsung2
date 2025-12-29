@@ -1,0 +1,54 @@
+.scroll-dots-container {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.scroll-dot-wrapper {
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 10px;
+    margin: -10px;
+}
+
+.scroll-dot {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-dot.active {
+    height: 32px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.scroll-dot:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+    .scroll-dots-container {
+        right: 1.5rem;
+        gap: 1rem;
+    }
+
+    .scroll-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .scroll-dot.active {
+        height: 24px;
+    }
+}

@@ -29,6 +29,12 @@ export default function NewsSection() {
 
   const newsItems = [
     {
+      image: 'https://www.hellot.net/data/photos/20240313/art_17118019103487_ed03a2.jpg',
+      title: '[AW 2024] 명성 A&T, 쏘지니 스마트 센서 전시',
+      description: '명성 A&T가 스마트공장·자동화산업전 2024(Smart Factory+Automation World 2024, 이하 AW 2024)’에 참가해 기존 PLC를 통해 진동과 온도를 모니터링하는 쏘지니 스마트 센서를 선보였다.',
+      link: 'https://www.hellot.net/news/article_print.html?no=88356'
+    },
+    {
       image: 'https://www.hellot.net/data/photos/20230311/art_1678669057602_2257f2.jpg',
       title: '[AW 2023] 명성에이앤티, 멀티 통신모듈·스마트 센서 등 스마트 팩토리 솔루션 공개',
       description: '명성에이앤티가 ‘스마트공장·자동화산업전 2023(Smart Factory+Automation World 2023, 이하 AW 2023)’에 참가해 스마트 팩토리 분야 통신·감시제어...',
@@ -37,14 +43,14 @@ export default function NewsSection() {
     {
       image: 'https://file.newswire.co.kr/data/datafile2/data/2021/08/1891285381_20210803151110_8979351252.jpg',
       title: '충북 IT 중소기업 명성에이앤티, 충북과학기술혁신원 지원으로 우수 사업 성과 달성',
-      description: '지난해 충청북도와 충북과학기술혁신원(원장 노근호, 융합본부장 정재욱)은 도내 기업의 4차 산업혁명 선제 대응...',
+      description: '지난해 충청북도와 충북과학기술혁신원(원장 노근호, 융합본부장 정재욱)은 도내 기업의 4차 산업혁명...',
       link: 'https://www.newswire.co.kr/newsRead.php?no=928145'
     }
   ];
 
   return (
-    <section 
-      id="news" 
+    <section
+      id="news"
       className={`news-section ${isVisible ? 'visible' : ''}`}
       ref={sectionRef}
       style={{ wordBreak: 'keep-all' }}

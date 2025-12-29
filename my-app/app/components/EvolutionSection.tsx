@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export default function EvolutionSection() {
+interface EvolutionSectionProps {
+    onShowHistory?: () => void;
+}
+
+export default function EvolutionSection({ onShowHistory }: EvolutionSectionProps) {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLElement>(null);
 
@@ -28,6 +32,7 @@ export default function EvolutionSection() {
     }, [isVisible]);
 
     const timelineData = [
+        // ... (data remains the same)
         {
             year: '2011',
             period: '사업초기',
@@ -129,9 +134,15 @@ export default function EvolutionSection() {
                     </div>
                 </div>
 
-                {/* 하단 슬로건 */}
-
+                {/* 하단 버튼 */}
+                <div className="evolution-footer">
+                    <button className="view-history-btn" onClick={onShowHistory}>
+                        연혁 자세히보기
+                        <span className="btn-icon">→</span>
+                    </button>
+                </div>
             </div>
         </section>
     );
 }
+

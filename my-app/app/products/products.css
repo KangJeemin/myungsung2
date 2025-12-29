@@ -12,23 +12,79 @@
 
 /* Products Hero */
 .products-hero {
-    padding: 6rem 0 4rem;
-    background: #fff;
+    position: relative;
+    padding: 12rem 0 8rem;
+    background: #0f172a;
     text-align: center;
     margin-top: -60px;
-    padding-top: calc(6rem + 60px);
+    padding-top: calc(12rem + 60px);
+    overflow: hidden;
+    min-height: 400px;
 }
 
-.products-hero-title {
-    font-size: 3rem;
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay-dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(2, 6, 23, 0.15) 0%,
+            rgba(2, 6, 23, 0.05) 50%,
+            rgba(2, 6, 23, 0.2) 100%);
+}
+
+.hero-content-stacked {
+    position: relative;
+    z-index: 2;
+    animation: fadeInSlideUp 1.2s ease-out;
+}
+
+.page-title-white {
+    font-size: 3.5rem;
     font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 1rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
-.products-hero-subtitle {
+.hero-subtitle-white {
     font-size: 1.25rem;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    word-break: keep-all;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Products Tabs */
@@ -2278,4 +2334,527 @@
 
 .guide-code-container .code-label.bottom {
     margin-top: 0.5rem;
+}
+
+/* Communication Module Section Layout Modification */
+.communication-module-section .sogini-layout {
+    min-height: 50vh !important;
+}
+
+.sogini-features-bottom {
+    padding: 0 0 6rem 0;
+    background: #fff;
+}
+
+.communication-module-section .sogini-content-container {
+    padding-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .communication-module-section .sogini-layout {
+        min-height: auto !important;
+    }
+}
+
+/* Section Divider Styles */
+.section-divider {
+    padding: 4rem 0 3rem 0;
+    background: #f8fafc;
+}
+
+.divider-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+}
+
+.divider-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    padding: 0 1rem;
+    position: relative;
+}
+
+.divider-title::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .section-divider {
+        padding: 3rem 0 2rem 0;
+    }
+
+    .divider-title {
+        font-size: 1.5rem;
+    }
+
+    .divider-line {
+        display: none;
+    }
+}
+
+/* Visual Section Divider - Wave Design */
+.section-visual-divider {
+    width: 100%;
+    height: 120px;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    background: #fff;
+}
+
+.section-visual-divider svg {
+    display: block;
+    width: 100%;
+    height: 120px;
+}
+
+/* Communication Module Background */
+.communication-module-section {
+    background: #f8fafc !important;
+}
+
+.communication-module-section .sogini-left-panel,
+.communication-module-section .sogini-right-panel {
+    background: #f8fafc !important;
+}
+
+.sogini-features-bottom {
+    background: #f8fafc;
+}
+
+@media (max-width: 768px) {
+    .section-visual-divider {
+        height: 60px;
+    }
+
+    .section-visual-divider svg {
+        height: 60px;
+    }
+}
+
+/* 통신 모듈 섹션 상단 여백 추가 */
+.communication-module-section {
+    padding-top: 4rem;
+    margin-top: 4rem;
+}
+
+@media (max-width: 768px) {
+    .communication-module-section {
+        padding-top: 3rem;
+        margin-top: 3rem;
+    }
+}
+
+/* Reduce spacing between image and text for Communication Module */
+.communication-module-section .sogini-right-panel {
+    padding-left: 2rem;
+    /* Reduced from 5rem */
+}
+
+@media (max-width: 1024px) {
+    .communication-module-section .sogini-right-panel {
+        padding-left: 1.5rem;
+    }
+}
+
+/* Sogini AI Sub-text in Feature Cards */
+.sogini-features-list.three-cols .sogini-feature-text .sogini-sub-text {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* Ensure padding top for the features bottom container if needed */
+.sogini-features-bottom {
+    padding-top: 4rem;
+    /* Add top padding to separate from top section */
+}
+
+/* Sogini AI Conclusion Text */
+.sogini-conclusion {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sogini-conclusion p {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #e2e8f0;
+    margin: 0;
+    word-break: keep-all;
+}
+
+/* Light Mode Support for Conclusion */
+.sogini-custom-section.light-mode .sogini-conclusion {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sogini-custom-section.light-mode .sogini-conclusion p {
+    color: #334155;
+}
+
+/* Sogini Message Section Styles */
+.sogini-message-section {
+    padding: 6rem 0;
+    background: #020617;
+    color: #fff;
+    text-align: center;
+}
+
+.sogini-message-section .sogini-quote-box {
+    margin-bottom: 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sogini-message-section .sogini-footer-text {
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+}
+
+.sogini-message-section .sogini-conclusion {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 3rem;
+}
+
+/* Light Mode support for message section */
+.sogini-custom-section.light-mode+.sogini-message-section,
+.sogini-message-section.light-mode {
+    background: #fff;
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-quote-box blockquote {
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-footer-text {
+    color: #4b5563;
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-conclusion {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-conclusion p {
+    color: #334155;
+}
+
+/* Fix for nested message section in light mode */
+.sogini-custom-section.light-mode .sogini-message-section {
+    background: #fff;
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-quote-box blockquote {
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-footer-text {
+    color: #4b5563;
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-conclusion {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-conclusion p {
+    color: #334155;
+}
+
+/* Update background color to Light Gray for Sogini AI section */
+.sogini-custom-section.light-mode,
+.sogini-custom-section.light-mode .sogini-left-panel,
+.sogini-custom-section.light-mode .sogini-right-panel,
+.sogini-custom-section.light-mode .sogini-features-bottom,
+.sogini-custom-section.light-mode .sogini-message-section {
+    background: #f8fafc !important;
+}
+
+/* Ensure feature cards have white background to pop against gray */
+.sogini-custom-section.light-mode .sogini-features-list .sogini-feature-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+/* Remove bottom padding from features bottom area */
+.sogini-custom-section.light-mode .sogini-features-bottom {
+    padding-bottom: 0 !important;
+}
+
+/* Also ensure the next section (message section) doesn't have excessive top padding if needed */
+.sogini-custom-section.light-mode .sogini-message-section {
+    padding-top: 3rem;
+    /* Adjust if too tight, default was 6rem */
+}
+
+/* Innovation Section - White Background Mode */
+.sogini-custom-section.light-mode+.sogini-message-section+.sogini-innovation,
+.sogini-innovation {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border-top: none;
+}
+
+/* Titles and Headings */
+.sogini-innovation .sogini-innovation-title {
+    color: #1e293b !important;
+}
+
+.sogini-innovation .innovation-subtitle {
+    color: #334155 !important;
+}
+
+/* List Items */
+.sogini-innovation .innovation-list li {
+    color: #475569 !important;
+}
+
+/* Footer Text */
+.sogini-innovation .sogini-innovation-footer p {
+    color: #334155 !important;
+}
+
+/* Highlight Text */
+.sogini-innovation .highlight {
+    color: #2563eb !important;
+    /* Blue for visibility on white */
+}
+
+/* Mechanism Section - White Background Mode */
+.sogini-mechanism {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+
+/* Titles */
+.sogini-mechanism .sogini-title {
+    color: #1e293b !important;
+}
+
+/* Mechanism Step Content */
+.mechanism-content h3 {
+    color: #0f172a !important;
+}
+
+.mechanism-content p {
+    color: #475569 !important;
+}
+
+/* Mechanism Icons Circle Background */
+.mechanism-icon {
+    background: #f1f5f9 !important;
+    /* Light gray circle */
+    color: #2563eb !important;
+    /* Blue icon */
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Mechanism Connecting Bar */
+.mechanism-bar {
+    background: #e2e8f0 !important;
+}
+
+/* Mechanism Info Box */
+.mechanism-info-box {
+    background: #f8fafc !important;
+    /* Very light gray box */
+    border: 1px solid #e2e8f0 !important;
+}
+
+.mechanism-info-box p {
+    color: #334155 !important;
+}
+
+.mechanism-info-box .info-icon {
+    color: #2563eb !important;
+}
+
+/* Mechanism Footer Highlight */
+.mechanism-footer .highlight {
+    color: #2563eb !important;
+    font-weight: 700;
+}
+
+.mechanism-footer p {
+    color: #334155 !important;
+}
+
+/* Benchmark Section - Light Gray Mode */
+.sogini-benchmark {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hide or adjust hero image if it conflicts with solid background */
+.sogini-benchmark .benchmark-hero-image {
+    display: none;
+    /* Hide dark background image for light mode consistency */
+}
+
+/* Benchmark Tiles/Cards */
+.benchmark-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+/* Titles and Text */
+.sogini-benchmark .sogini-title {
+    color: #1e293b !important;
+}
+
+.sogini-benchmark .benchmark-subtitle {
+    color: #64748b !important;
+}
+
+.benchmark-card h3 {
+    color: #1e293b !important;
+}
+
+.benchmark-card .benchmark-value {
+    color: #0f172a !important;
+}
+
+.benchmark-card .benchmark-desc {
+    color: #64748b !important;
+}
+
+/* Benchmark Icons */
+.benchmark-icon {
+    background: #f1f5f9 !important;
+    color: #2563eb !important;
+    border: 1px solid #e2e8f0;
+}
+
+/* Benchmark Footer - White Box Style */
+.sogini-benchmark .benchmark-footer {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 3rem;
+    margin-top: 4rem;
+}
+
+.sogini-benchmark .benchmark-footer p {
+    color: #334155 !important;
+    font-weight: 500;
+}
+
+/* Force Sogini Layout (Top Section) to be White */
+.sogini-custom-section.light-mode .sogini-layout,
+.sogini-custom-section.light-mode .sogini-layout .sogini-left-panel,
+.sogini-custom-section.light-mode .sogini-layout .sogini-right-panel {
+    background: #ffffff !important;
+}
+
+/* Ensure subsequent sections retain their light gray background if needed, or adjust accordingly */
+/* Currently the container has f8fafc, so setting this to white creates a split visual */
+
+/* Fix benchmark value visibility on white cards */
+.sogini-benchmark .benchmark-card .benchmark-value {
+    color: #0f172a !important;
+}
+
+/* Ensure highlight text is also visible */
+.sogini-benchmark .benchmark-card .benchmark-value .highlight {
+    color: #2563eb !important;
+}
+
+/* Vision Section Pills */
+.vision-pill {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.sogini-custom-section.light-mode .vision-pill {
+    background: #f8fafc;
+    color: #334155;
+}
+
+.vision-pill::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+/* AI On-Device Section */
+.ai-on-device-section {
+    padding-top: 4rem;
+    padding-bottom: 8rem;
+}
+
+.ai-infographic-mockup {
+    transition: all 0.3s ease;
+}
+
+.ai-infographic-mockup:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.custom-mode-table.spec-table th {
+    background: #1e40af;
+    color: #ffffff;
+    padding: 1rem;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.custom-mode-table.spec-table td {
+    padding: 1.2rem;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.specification-section .mode-table-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: -0.02em;
 }

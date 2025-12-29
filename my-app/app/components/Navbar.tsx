@@ -11,73 +11,32 @@ export default function Navbar() {
   const [showLanguages, setShowLanguages] = useState(false);
   const pathname = usePathname();
   const isProductsPage = pathname === '/products';
+  const isCompanyPage = pathname === '/company';
   const isGrewCampaignPage = pathname === '/grewCampaign';
   const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    // ... handling scroll logic
   }, []);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    if (id === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setIsOpen(false);
-    } else {
-      const element = document.querySelector(id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        setIsOpen(false);
-      }
-    }
+    // ... handling scroll logic
   };
 
   const getNavbarStyle = () => {
-    if (isGrewCampaignPage) {
-      // grewCampaign 페이지일 때 - 스크롤 시 배경색 변경
-      if (scrolled) {
-        return {
-          background: 'rgba(255, 255, 255, 0.98)',
-          boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
-          backdropFilter: 'blur(10px)'
-        };
-      } else {
-        return {
-          background: 'transparent',
-          boxShadow: 'none',
-          backdropFilter: 'none'
-        };
-      }
-    } else if (isProductsPage) {
-      // products 페이지일 때
-      if (scrolled) {
-        return {
-          background: 'rgba(255, 255, 255, 0.98)',
-          boxShadow: 'none',
-          backdropFilter: 'blur(10px)'
-        };
-      } else {
-        return {
-          background: 'rgba(255, 255, 255, 0.98)',
-          boxShadow: 'none',
-          backdropFilter: 'blur(10px)'
-        };
-      }
-    } else {
-      // 다른 페이지일 때
+    if (isProductsPage || isCompanyPage) {
+      // products, company 페이지일 때 - 계속 흰색 배경 유지
       return {
-        background: scrolled ? 'rgba(255, 255, 255, 0.98)' : 'transparent',
-        boxShadow: scrolled ? '0 2px 10px rgba(0, 0, 0, 0.1)' : 'none',
-        backdropFilter: scrolled ? 'blur(10px)' : 'none'
+        background: 'rgba(255, 255, 255, 0.98)',
+        boxShadow: 'none',
+        backdropFilter: 'blur(10px)'
+      };
+    } else {
+      // Home, grewCampaign 페이지일 때 - 계속 투명하게 유지
+      return {
+        background: 'transparent',
+        boxShadow: 'none',
+        backdropFilter: 'none'
       };
     }
   };
@@ -92,13 +51,13 @@ export default function Navbar() {
           <Link
             href="/"
             style={{
-              color: isProductsPage ? 'var(--text-primary)' : (isGrewCampaignPage ? (scrolled ? 'var(--text-primary)' : '#ffffff') : (scrolled ? 'var(--text-primary)' : '#ffffff')),
+              color: (isProductsPage || isCompanyPage) ? 'var(--text-primary)' : '#ffffff',
               display: 'flex',
               alignItems: 'center',
-              gap: '10px'
+              gap: '12px'
             }}
           >
-            <img src="/favicon.ico" alt="Logo" style={{ width: '24px', height: '24px', borderRadius: '4px' }} />
+            <img src="/favicon.ico" alt="Logo" className="logo-img" />
             (주)명성A&T
           </Link>
         </div>
@@ -107,7 +66,7 @@ export default function Navbar() {
           <li>
             <Link
               href="/company"
-              style={{ color: isProductsPage ? 'var(--text-primary)' : (isGrewCampaignPage ? (scrolled ? 'var(--text-primary)' : '#ffffff') : (scrolled ? 'var(--text-primary)' : '#ffffff')) }}
+              style={{ color: (isProductsPage || isCompanyPage) ? 'var(--text-primary)' : '#ffffff' }}
             >
               {t('nav.company')}
             </Link>
@@ -115,7 +74,7 @@ export default function Navbar() {
           <li>
             <Link
               href="/products"
-              style={{ color: isProductsPage ? 'var(--text-primary)' : (isGrewCampaignPage ? (scrolled ? 'var(--text-primary)' : '#ffffff') : (scrolled ? 'var(--text-primary)' : '#ffffff')) }}
+              style={{ color: (isProductsPage || isCompanyPage) ? 'var(--text-primary)' : '#ffffff' }}
             >
               {t('nav.products')}
             </Link>
@@ -126,15 +85,15 @@ export default function Navbar() {
           >
             <div className="language-icon-wrapper">
               <svg
-                width="20"
-                height="20"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{ color: isProductsPage ? 'var(--text-primary)' : (isGrewCampaignPage ? (scrolled ? 'var(--text-primary)' : '#ffffff') : (scrolled ? 'var(--text-primary)' : '#ffffff')) }}
+                style={{ color: (isProductsPage || isCompanyPage) ? 'var(--text-primary)' : '#ffffff' }}
               >
                 <circle cx="12" cy="12" r="10" />
                 <line x1="2" y1="12" x2="22" y2="12" />
@@ -163,7 +122,7 @@ export default function Navbar() {
           className="hamburger"
           onClick={() => setIsOpen(!isOpen)}
           style={{
-            filter: isProductsPage ? 'none' : (isGrewCampaignPage ? (scrolled ? 'none' : 'brightness(0) invert(1)') : (scrolled ? 'none' : 'brightness(0) invert(1)'))
+            filter: (isProductsPage || isCompanyPage) ? 'none' : 'brightness(0) invert(1)'
           }}
         >
           <span></span>

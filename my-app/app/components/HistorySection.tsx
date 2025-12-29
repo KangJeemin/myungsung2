@@ -88,9 +88,6 @@ export default function HistorySection() {
       style={{ wordBreak: 'keep-all' }}
     >
       <div className="container">
-        <div className="section-title history-title">
-          {t('history.title')}
-        </div>
 
         {/* 데스크톱 버전 - 가로 스크롤 */}
         <div className="history-slider desktop">

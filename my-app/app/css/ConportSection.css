@@ -1,0 +1,148 @@
+.conport-section {
+    padding: 100px 0;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.conport-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.solution-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 120px;
+}
+
+.solution-row:last-child {
+    margin-bottom: 0;
+}
+
+.solution-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.solution-text-box {
+    flex: 1;
+}
+
+.solution-image-box {
+    flex: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease;
+}
+
+.solution-image-box:hover {
+    transform: translateY(-10px);
+}
+
+.solution-image-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: scale 0.5s ease;
+}
+
+.solution-image-box:hover img {
+    scale: 1.05;
+}
+
+.solution-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #f0f7ff;
+    color: #0070f3;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.solution-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.solution-description {
+    font-size: 1.125rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.solution-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2.5rem;
+}
+
+.solution-features li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 12px;
+    color: #333;
+    font-weight: 500;
+}
+
+.solution-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230070f3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.solution-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 28px;
+    background-color: #111;
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.solution-btn:hover {
+    background-color: #0070f3;
+    transform: translateX(5px);
+}
+
+.solution-btn svg {
+    margin-left: 10px;
+}
+
+@media (max-width: 992px) {
+
+    .solution-row,
+    .solution-row.reverse {
+        flex-direction: column;
+        gap: 40px;
+        margin-bottom: 80px;
+    }
+
+    .solution-text-box {
+        text-align: center;
+    }
+
+    .solution-features {
+        display: inline-block;
+        text-align: left;
+    }
+}

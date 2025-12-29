@@ -1,5 +1,8 @@
-import Navbar from './components/Navbar';
+'use client';
+
 import HeroSection from './components/HeroSection';
+import IntroSection from './components/IntroSection';
+import Navbar from './components/Navbar';
 import AboutSection from './components/AboutSection';
 import CustomerSection from './components/CustomerSection';
 import ServicesSection from './components/ServicesSection';
@@ -17,13 +20,25 @@ import LocationSection from './components/LocationSection';
 import FloatingActions from './components/FloatingActions';
 import CareersContent from './components/CareersContent';
 import EvolutionSection from './components/EvolutionSection';
+import BannerSection from './components/BannerSection';
+import { banners } from './data/bannerData';
+import ScrollDots from './components/ScrollDots';
+import useFullPageScroll from './hooks/useFullPageScroll';
 
 export default function Home() {
+  // 풀페이지 스크롤 활성화
+  const { setCurrentSection } = useFullPageScroll();
+
   return (
     <>
       <Navbar />
-      <HeroSection />
-      <AiFeatureSection />
+      <ScrollDots />
+      <HeroSection setCurrentSection={setCurrentSection} />
+      {/* <IntroSection /> */}
+      {banners.map((banner) => (
+        <BannerSection key={banner.id} {...banner} />
+      ))}
+      {/* <AiFeatureSection />
       <AiFeatureSection2 />
       <ServicesSection />
       <AboutSection />
@@ -37,9 +52,9 @@ export default function Home() {
       <EvolutionSection />
       <CareersContent />
       <LocationSection />
-      <ContactSection />
+      <ContactSection /> */}
       <Footer />
-      <FloatingActions />
+      <FloatingActions setCurrentSection={setCurrentSection} contactLink="/company#contact" />
     </>
   );
 }

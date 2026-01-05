@@ -79,6 +79,14 @@ export default function Navbar() {
               {t('nav.products')}
             </Link>
           </li>
+          <li>
+            <Link
+              href="/board"
+              style={{ color: (isProductsPage || isCompanyPage) ? 'var(--text-primary)' : '#ffffff' }}
+            >
+              {t('nav.board')}
+            </Link>
+          </li>
           <li
             className="language-selector"
             onClick={() => setShowLanguages(!showLanguages)}

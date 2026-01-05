@@ -153,28 +153,21 @@
     padding: 40px;
     text-align: center;
     transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
     align-items: center;
     justify-content: center;
 
-    /* Neon Look Base */
-    border: 2px solid #60a5fa;
-    /* Bright Blue Border */
-    box-shadow:
-        0 0 20px rgba(59, 130, 246, 0.6),
-        /* Outer Glow */
-        inset 0 0 40px rgba(59, 130, 246, 0.4);
-    /* Inner Glow */
-    background: radial-gradient(circle at 50% 30%, #1e40af 0%, #0f172a 60%, #020617 100%);
+    /* Candy Gloss Base */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border: none;
+    background: transparent;
+    backdrop-filter: none;
 }
 
+
+
 .circle:hover {
-    transform: scale(1.05) !important;
+    transform: scale(1.1) !important;
     z-index: 20 !important;
-    box-shadow:
-        0 0 40px rgba(59, 130, 246, 0.8),
-        inset 0 0 60px rgba(59, 130, 246, 0.6) !important;
-    border-color: #93c5fd;
 }
 
 .circle-top {
@@ -182,6 +175,7 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 2;
+    background: radial-gradient(circle at 30% 20%, #ffffff 0%, #fb7185 40%, #be123c 100%);
 }
 
 .circle-left {
@@ -189,7 +183,7 @@
     left: 20px;
     z-index: 3;
     padding-left: 0;
-    /* Reset specific padding */
+    background: radial-gradient(circle at 30% 20%, #ffffff 0%, #60a5fa 40%, #1d4ed8 100%);
 }
 
 .circle-right {
@@ -197,22 +191,22 @@
     right: 20px;
     z-index: 3;
     padding-right: 0;
-    /* Reset specific padding */
+    background: radial-gradient(circle at 30% 20%, #ffffff 0%, #34d399 40%, #047857 100%);
 }
 
 .circle-top:hover {
-    transform: translateX(-50%) scale(1.05) !important;
+    transform: translateX(-50%) scale(1.1) !important;
 }
 
 .circle-label {
     position: absolute;
     font-size: 3.5rem;
-    font-weight: 800;
-    color: #000000;
-    /* Black for visibility on white section background */
+    font-weight: 900;
     z-index: 10;
-    text-shadow: none;
     letter-spacing: -1px;
+    font-family: inherit;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Specific Label Positioning */
@@ -221,16 +215,19 @@
     /* Above the circle */
     left: 50%;
     transform: translateX(-50%);
+    color: white;
 }
 
 .circle-left .circle-label {
     bottom: -60px;
     left: 0px;
+    color: white;
 }
 
 .circle-right .circle-label {
     bottom: -60px;
     right: 0px;
+    color: white;
 }
 
 .circle-content {
@@ -248,11 +245,11 @@
 .circle-content li {
     font-size: 1.25rem;
     font-weight: 800;
-    color: #ffffff;
+    color: white;
     margin-bottom: 10px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    /* 가독성을 위한 그림자 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     white-space: nowrap;
+    font-family: inherit;
 }
 
 .center-logo {

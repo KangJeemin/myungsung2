@@ -2,7 +2,8 @@ export const translations = {
   ko: {
     nav: {
       company: '회사소개',
-      products: '제품소개',
+      products: '제품/솔루션',
+      board: '자료실',
       careers: '채용문의',
       language: '한국어',
     },

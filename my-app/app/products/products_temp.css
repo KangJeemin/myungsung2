@@ -1,0 +1,3589 @@
+/* Products 페이지 */
+.products-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.products-main {
+    flex: 1;
+    padding-top: 60px;
+}
+
+/* Products Hero */
+.products-hero {
+    position: relative;
+    padding: 12rem 0 8rem;
+    background: #0f172a;
+    text-align: center;
+    margin-top: -60px;
+    padding-top: calc(12rem + 60px);
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay-dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(2, 6, 23, 0.15) 0%,
+            rgba(2, 6, 23, 0.05) 50%,
+            rgba(2, 6, 23, 0.2) 100%);
+}
+
+.hero-content-stacked {
+    position: relative;
+    z-index: 2;
+    animation: fadeInSlideUp 1.2s ease-out;
+}
+
+.page-title-white {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle-white {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    word-break: keep-all;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Products Tabs */
+.products-tabs-section {
+    background: var(--white);
+    padding: 2rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 60px;
+    z-index: 100;
+    transition: top 0.3s ease-in-out;
+}
+
+.products-tabs-section.products-tabs-hidden {
+    top: -200px;
+}
+
+.products-tabs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.product-tab {
+    padding: 1rem 2rem;
+    border: 2px solid #e0e0e0;
+    background: var(--white);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.product-tab:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.product-tab.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Product Detail */
+.product-detail-section {
+    padding: 6rem 0;
+    background: var(--white);
+}
+
+/* Product Overview */
+.product-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 6rem;
+}
+
+.product-overview-content {
+    max-width: 600px;
+}
+
+.product-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--accent-color);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.product-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.product-description {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.product-overview-image {
+    width: 100%;
+    height: 500px;
+    background: var(--light-bg);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-overview-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Product Features */
+.product-features {
+    margin-bottom: 6rem;
+}
+
+.section-subtitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--light-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.feature-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+
+
+/* Product CTA */
+.product-cta {
+    text-align: center;
+}
+
+.btn-large {
+    padding: 1.25rem 3rem;
+    font-size: 1.125rem;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .products-hero-title {
+        font-size: 2.5rem;
+    }
+
+    .product-overview {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .product-title {
+        font-size: 2.5rem;
+    }
+
+    .product-overview-image {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-hero {
+        padding: 4rem 0 3rem;
+    }
+
+    .products-hero-title {
+        font-size: 2rem;
+    }
+
+    .products-hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .products-tabs {
+        gap: 0.5rem;
+    }
+
+    .product-tab {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .product-title {
+        font-size: 2rem;
+    }
+
+    .product-description {
+        font-size: 1rem;
+    }
+
+    .product-overview-image {
+        height: 300px;
+        padding: 1.5rem;
+    }
+
+    .section-subtitle {
+        font-size: 1.5rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+
+/* Sogini Custom Mobile */
+@media (max-width: 768px) {
+    .sogini-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .sogini-image-wrapper {
+        min-height: 300px;
+    }
+
+    .sogini-right-panel {
+        padding: 3rem 1.5rem;
+    }
+
+    .sogini-title {
+        font-size: 2rem;
+    }
+}
+
+
+/* Sogini Custom Section Styles */
+.sogini-custom-section {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #000;
+}
+
+.sogini-custom-section.light-mode {
+    background: #fff;
+}
+
+.sogini-layout {
+    display: flex;
+    width: 100%;
+    min-height: 80vh;
+}
+
+.sogini-left-panel {
+    flex: 1;
+    position: relative;
+    background: #000;
+}
+
+.sogini-custom-section.light-mode .sogini-left-panel {
+    background: #fff;
+}
+
+.sogini-image-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.sogini-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.sogini-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(2, 6, 23, 0.4) 100%);
+}
+
+.sogini-custom-section.light-mode .sogini-image-overlay {
+    display: none;
+}
+
+.sogini-image-wrapper.sensor-mode img {
+    object-fit: contain;
+    padding: 2rem;
+}
+
+.sogini-right-panel {
+    flex: 1;
+    background: #020617;
+    color: #fff;
+    padding: 4rem 5rem;
+    display: flex;
+    align-items: center;
+}
+
+.sogini-custom-section.light-mode .sogini-right-panel {
+    background: #fff;
+    color: #1e293b;
+}
+
+.sogini-content-container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.sogini-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #fff;
+}
+
+.sogini-custom-section.light-mode .sogini-title {
+    color: #1e293b;
+}
+
+.sogini-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.sogini-feature-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sogini-feature-number {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.sogini-feature-text h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.sogini-custom-section.light-mode .sogini-feature-text h3 {
+    color: #1e293b;
+}
+
+.sogini-feature-text p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.sogini-custom-section.light-mode .sogini-feature-text p {
+    color: #64748b;
+}
+
+.sogini-custom-section.light-mode .sogini-feature-number {
+    color: #64748b;
+}
+
+.sogini-custom-section.light-mode .sogini-feature-item {
+    border-top: 1px solid #e2e8f0;
+}
+
+.sogini-sub-text {
+    font-size: 0.9rem !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    margin-top: 0.2rem !important;
+}
+
+.sogini-cross {
+    color: #ff4d4d;
+    margin-left: 0.2rem;
+    margin-right: 0.5rem;
+}
+
+.sogini-quote-box {
+    border-left: 3px solid #3b82f6;
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.sogini-quote-box blockquote {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.sogini-custom-section.light-mode .sogini-quote-box blockquote {
+    color: #334155;
+}
+
+.sogini-quote-box .highlight {
+    color: #fff;
+    font-weight: 700;
+}
+
+.sogini-custom-section.light-mode .sogini-quote-box .highlight {
+    color: var(--primary-color);
+}
+
+.sogini-footer-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* Sensor Benefits Section */
+.sensor-benefits-section {
+    margin-bottom: 4rem;
+}
+
+.sensor-benefits-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1e293b;
+    margin-bottom: 2rem;
+    border-left: 4px solid #3b82f6;
+    padding-left: 1rem;
+}
+
+.sensor-benefits-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: benefit-counter;
+}
+
+.sensor-benefits-list li {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+.sensor-benefits-list li::before {
+    counter-increment: benefit-counter;
+    content: counter(benefit-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #3b82f6;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.sogini-custom-section.light-mode .sensor-benefits-list li {
+    color: #64748b;
+}
+
+/* Sensor Case Section */
+.sensor-case-section {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.sensor-case-image {
+    width: 120px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #fff;
+    /* White background for the product to pop */
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sensor-case-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sensor-case-text h4 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.sensor-case-text p {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .sensor-case-section {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* Sogini Innovation Section */
+.sogini-innovation {
+    padding: 6rem 0;
+    background: #020617;
+    color: #fff;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sogini-custom-section.light-mode+.sogini-innovation,
+.sogini-innovation.light-mode {
+    background: #fff;
+    color: #1e293b;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.sogini-innovation-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 4rem;
+    color: #fff;
+}
+
+.sogini-innovation.light-mode .sogini-innovation-title {
+    color: #1e293b;
+}
+
+.sogini-innovation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.innovation-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.innovation-subtitle {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.sogini-innovation.light-mode .innovation-subtitle {
+    color: #1e293b;
+}
+
+.innovation-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    flex: 1;
+}
+
+.innovation-list li {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+.sogini-innovation.light-mode .innovation-list li {
+    color: #64748b;
+}
+
+/* Sensor Description Styles (Replaces Inline Styles) */
+.sensor-description {
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.sensor-description strong {
+    color: #fff;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.sogini-custom-section.light-mode .sensor-description {
+    color: #64748b;
+}
+
+.sogini-custom-section.light-mode .sensor-description strong {
+    color: #1e293b;
+}
+
+.innovation-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #3b82f6;
+    font-size: 1.5rem;
+    line-height: 1.1;
+}
+
+.innovation-image {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.innovation-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sogini-innovation-footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+    padding-top: 2rem;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.sogini-innovation-footer .highlight {
+    font-weight: 700;
+    color: #fff;
+}
+
+@media (max-width: 1024px) {
+    .sogini-innovation-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+/* Sogini Mechanism Section */
+.sogini-mechanism {
+    padding: 6rem 0;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+.sogini-mechanism .sogini-title {
+    text-align: center;
+    margin-bottom: 5rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.mechanism-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mechanism-step {
+    width: 60%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    animation: slideInUp 0.8s ease forwards;
+}
+
+.mechanism-step.left {
+    align-self: flex-start;
+}
+
+.mechanism-step.right {
+    align-self: flex-end;
+}
+
+.mechanism-step:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.mechanism-step:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.mechanism-step:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.mechanism-step:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.mechanism-visual {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.mechanism-icon {
+    width: 60px;
+    height: 60px;
+    background: #eff6ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    color: #2563eb;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.mechanism-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.mechanism-bar {
+    height: 36px;
+    background: #eef2f6;
+    border-radius: 18px;
+    flex: 1;
+    margin-left: -30px;
+    padding-left: 40px;
+    z-index: 1;
+}
+
+.mechanism-content {
+    padding-left: 1rem;
+}
+
+.mechanism-content h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #0f172a;
+}
+
+.mechanism-content p {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .mechanism-step {
+        width: 100%;
+    }
+}
+
+.mechanism-content {
+    padding: 0 1rem;
+}
+
+.mechanism-label {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.mechanism-subtitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.mechanism-desc {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.mechanism-highlight-box {
+    margin-top: 4rem;
+    background: #f8fafc;
+    border-radius: 1.5rem;
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mechanism-highlight-box .highlight-text {
+    font-size: 1.15rem;
+    color: #334155;
+    line-height: 1.8;
+}
+
+.mechanism-highlight-box .accent {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .mechanism-flow {
+        flex-direction: column;
+        align-items: center;
+        gap: 4rem;
+    }
+
+    .mechanism-line.horizontal {
+        display: none;
+    }
+
+    .mechanism-line.vertical {
+        display: block;
+        width: 2px;
+        height: 100%;
+        left: 50%;
+        top: 100%;
+        background: linear-gradient(180deg, #2563eb 0%, #e2e8f0 100%);
+    }
+
+    .mechanism-step:last-child .mechanism-line.vertical {
+        display: none;
+    }
+
+    .mechanism-visual {
+        margin-bottom: 1.5rem;
+    }
+}
+
+
+
+.mechanism-info-box {
+    background: rgba(30, 58, 138, 0.3);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.info-icon {
+    color: #3b82f6;
+    flex-shrink: 0;
+}
+
+.mechanism-info-box p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.mechanism-footer {
+    text-align: left;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.mechanism-footer p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+.mechanism-footer .highlight {
+    background: rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .mechanism-step {
+        width: 100%;
+        align-self: flex-start !important;
+    }
+}
+
+/* Sogini Benchmark Section */
+.sogini-benchmark {
+    position: relative;
+    background: #020617;
+    color: #fff;
+    padding-bottom: 8rem;
+}
+
+.benchmark-hero-image {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: -100px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.benchmark-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.benchmark-content {
+    position: relative;
+    z-index: 2;
+}
+
+.benchmark-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 4rem;
+    padding-left: 1rem;
+    border-left: 3px solid #3b82f6;
+}
+
+.benchmark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.benchmark-card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: transform 0.3s ease;
+}
+
+.benchmark-card:hover {
+    transform: translateY(-5px);
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+.benchmark-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(59, 130, 246, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60a5fa;
+    margin-bottom: 1.5rem;
+}
+
+.benchmark-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.benchmark-value {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.benchmark-value .highlight {
+    font-weight: 800;
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.benchmark-desc {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+}
+
+.benchmark-footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+    padding: 2rem;
+    background: rgba(2, 6, 23, 0.5);
+    border-radius: 12px;
+}
+
+.benchmark-footer p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+/* Sogini Detailed Benefits Section */
+.sogini-detailed-benefits {
+    padding: 6rem 0 8rem;
+    background: #fff;
+    color: #1e293b;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.sogini-benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    margin-bottom: 6rem;
+}
+
+.benefits-title-col h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1e293b;
+    position: sticky;
+    top: 150px;
+}
+
+.benefits-list-col {
+    padding-top: 0.5rem;
+}
+
+/* Re-styling the list for this section specifically if needed, 
+   but .sensor-benefits-list rules from before should apply. 
+   Just adjusting spacing. */
+.sogini-detailed-benefits .sensor-benefits-list li {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    padding-left: 2.5rem;
+}
+
+.sogini-detailed-benefits .sensor-benefits-list li::before {
+    font-size: 1.4rem;
+}
+
+
+/* Case Section */
+.sogini-case-section {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    background: #fff;
+    padding: 4rem;
+    border-radius: 24px;
+    border: none;
+}
+
+.case-image-wrapper {
+    width: 300px;
+    height: 250px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.case-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.case-content {
+    flex: 1;
+}
+
+.case-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.case-content p {
+    font-size: 1.2rem;
+    color: #4b5563;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+    .sogini-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .benefits-title-col h2 {
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .sogini-case-section {
+        flex-direction: column;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .case-image-wrapper {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Sensor Specification Section */
+.sensor-specification-section {
+    padding: 6rem 0;
+    background: #f8f9fa;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.spec-table-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.spec-table-header {
+    background: #fff;
+    padding: 2rem 3rem 1rem;
+    border-bottom: 2px solid #3b82f6;
+    text-align: center;
+}
+
+.spec-table-header h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: #6b7280;
+    margin: 0;
+}
+
+.spec-table-content {
+    background: #fff;
+}
+
+.spec-table-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.2s ease;
+}
+
+.spec-table-row:last-child {
+    border-bottom: none;
+}
+
+.spec-table-row:hover {
+    background-color: #f9fafb;
+}
+
+.spec-table-label {
+    padding: 1.5rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #374151;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.02em;
+}
+
+.spec-table-value {
+    padding: 1.5rem 2rem;
+    font-size: 0.95rem;
+    color: #4b5563;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .sensor-specification-section {
+        padding: 4rem 0;
+    }
+
+    .spec-table-wrapper {
+        margin: 0 1rem;
+    }
+
+    .spec-table-header {
+        padding: 1.5rem 1.5rem 0.75rem;
+    }
+
+    .spec-table-header h2 {
+        font-size: 1.2rem;
+        letter-spacing: 0.2em;
+    }
+
+    .spec-table-row {
+        grid-template-columns: 1fr;
+    }
+
+    .spec-table-label {
+        padding: 1rem 1.5rem 0.5rem;
+        font-size: 0.85rem;
+        border-bottom: none;
+    }
+
+    .spec-table-value {
+        padding: 0.5rem 1.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+
+/* Major Application Cases Section */
+.application-cases-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.application-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.application-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+}
+
+.application-header p {
+    font-size: 1rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.application-list {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.application-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.application-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 0.5rem 0;
+    border-left: 4px solid #3b82f6;
+    padding-left: 1rem;
+}
+
+.application-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.app-image-wrapper {
+    background: #f3f4f6;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.app-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.app-image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .application-cases-section {
+        padding: 4rem 0;
+    }
+
+    .application-header h2 {
+        font-size: 1.5rem;
+        letter-spacing: 0.1em;
+    }
+
+    .application-header p {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+        word-break: keep-all;
+    }
+
+    .application-list {
+        gap: 3rem;
+    }
+
+    .application-images {
+        gap: 1rem;
+    }
+
+    /* 모바일에서는 이미지를 세로로 배치하지 않고 1:1 그리드 유지 (작아지더라도) 
+       또는 필요시 1열로 변경 가능. 현재는 2열 유지 */
+}
+
+/* Front Panel Section */
+.front-panel-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.front-panel-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 3rem;
+}
+
+.front-panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.parts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4b5563;
+}
+
+.parts-list li {
+    margin-bottom: 0.8rem;
+}
+
+.part-label {
+    color: #3b82f6;
+    font-weight: 700;
+    margin-right: 0.5rem;
+}
+
+.sub-list {
+    list-style: none;
+    padding-left: 2rem;
+    margin-top: 0.5rem;
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+.sub-list li {
+    margin-bottom: 0.3rem;
+}
+
+.front-panel-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.front-panel-image img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .front-panel-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .front-panel-image {
+        order: -1;
+        /* 이미지를 위로 올릴 경우 */
+    }
+
+    .front-panel-title {
+        font-size: 2rem;
+        text-align: center;
+    }
+}
+
+/* Alarm Steps Section */
+.alarm-steps-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.alarm-steps-header {
+    margin-bottom: 4rem;
+}
+
+.alarm-steps-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.alarm-steps-header p {
+    font-size: 1.1rem;
+    color: #6b7280;
+}
+
+.alarm-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    row-gap: 4rem;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.step-item.no-image {
+    padding-top: 160px;
+    /* 이미지 공간만큼 띄우기 (선택사항, 레이아웃에 따라 다름) */
+}
+
+/* 이미지 없는 아이템 상단 여백 제거 (디자인에 따라 다르게 적용) 
+   참조 이미지에서는 높이가 딱 맞지 않아도 됨. 또는 grid align-items start로 자연스럽게 배치.
+   여기서는 padding-top을 제거하고 자연스럽게 흐르도록 함.
+*/
+.step-item.no-image {
+    padding-top: 0;
+    justify-content: flex-end;
+    /* 텍스트를 아래로? 아니면 위로? 이미지 보며 조정. 참조 이미지는 텍스트들이 줄 맞춰 있음. */
+}
+
+/* 
+   참조 이미지를 다시 보니:
+   1열: Img + Text
+   2열: Text only (위치는 1열 텍스트와 같은 라인인듯?)
+   
+   이럴 경우 .step-image-container의 높이를 고정하고, 이미지가 없으면 빈 공간을 두거나 visibility: hidden 처리하는 게 줄 맞추기 편함.
+   하지만 2열에는 이미지가 아예 없는 디자인이므로, 그냥 위로 붙거나, 
+   1,3,4번만 이미지가 있고 나머지는 텍스트만 있음.
+   텍스트 라인을 맞추려면 grid-template-rows를 쓰거나 flex 정렬을 해야 함.
+   
+   간단하게 처리: .step-image-container를 모든 item에 넣되, 이미지가 없으면 비워둠.
+   HTML 구조상 no-image 클래스에는 .step-image-container가 없음.
+   따라서 텍스트만 출력됨.
+   
+   줄맞춤을 위해 .step-image-container의 높이를 고정하고, .no-image에도 가상의 spacer를 두는 것이 좋음.
+   혹은 그냥 자연스럽게 둠. (참조 이미지는 텍스트 시작 위치가 다름. 2번은 위에서부터 시작하는 것 처럼 보임, 1번은 이미지 아래에 텍스트가 옴.
+   아, 1,3,4는 이미지가 있고, 2,5,6,7은 텍스트만 있음.
+   2번 위치를 보면 1번 텍스트와 라인이 비슷해 보임. 즉 1번 이미지 높이만큼 2번 상단에 여백이 있는 것 같음.
+   --> .step-item.no-image에 min-height 혹은 padding-top을 주어서 텍스트 라인을 맞추는 시도.
+*/
+
+.step-image-container {
+    height: 160px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.step-image-container img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* no-image 일 때 상단 여백 추가 (이미지 높이 + 마진 만큼) */
+.step-item.no-image {
+    padding-top: 170px;
+    /* 160px + gap */
+}
+
+@media (max-width: 1024px) {
+    .step-item.no-image {
+        padding-top: 0;
+        /* 모바일/태블릿에서는 해제 */
+    }
+}
+
+
+.step-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0ea5e9;
+    /* Light blue */
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.step-desc {
+    font-size: 1rem;
+    color: #374151;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.step-desc .text-sm {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 0.2rem;
+    display: block;
+}
+
+@media (max-width: 1024px) {
+    .alarm-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .alarm-steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-item.no-image {
+        padding-top: 0;
+    }
+
+    .alarm-steps-header h2 {
+        font-size: 2rem;
+    }
+}
+
+/* MODE Tables Section */
+.mode-tables-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mode-table-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.2rem;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.custom-mode-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    color: #4b5563;
+    table-layout: fixed;
+    /* 컬럼 너비 고정 */
+}
+
+.custom-mode-table th {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    color: #374151;
+    border-top: 3px solid #69c4c9;
+    /* Cyan highlight */
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+    white-space: nowrap;
+}
+
+.custom-mode-table td {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+/* First Column style (sometimes bold or specific) */
+.custom-mode-table td.row-header {
+    font-weight: 700;
+    color: #374151;
+    background: #fff;
+}
+
+.cell-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell-content strong {
+    display: block;
+    color: #374151;
+    font-weight: 700;
+}
+
+.cell-content span {
+    font-size: 0.9rem;
+    color: #6b7280;
+    word-break: keep-all;
+}
+
+.row-header-merged {
+    font-weight: 700;
+    color: #374151;
+    background: #fff;
+    line-height: 1.6;
+}
+
+/* specific styles for dip table */
+.dip-table th {
+    font-size: 0.95rem;
+}
+
+.dip-table td {
+    padding: 1rem;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .custom-mode-table {
+        min-width: 600px;
+        /* 테이블 가로 스크롤 유도 */
+    }
+
+    .mode-table-title {
+        font-size: 1.2rem;
+    }
+}
+
+/* Zebra Striping for Binary Code Table */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f9fafb;
+}
+
+.table-striped tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Remove cyan border for Binary Table */
+.binary-table th {
+    border-top: 1px solid #e5e7eb;
+}
+
+/* SYSTEM CONNECTION Section */
+.system-connection-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.system-connection-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 3rem;
+    text-align: center;
+    /* Center align title */
+}
+
+.system-connection-image {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.system-connection-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* SPECIFICATION Section */
+.specification-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.spec-table {
+    border-top: 3px solid #69c4c9;
+    /* Top border overlap if not covered by th */
+}
+
+.spec-table td {
+    padding: 1.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.spec-table .spec-label {
+    font-weight: 700;
+    color: #374151;
+    text-align: center;
+    width: 30%;
+    background-color: #fff;
+}
+
+.spec-table .spec-value {
+    text-align: left;
+    color: #4b5563;
+    line-height: 1.6;
+    padding-left: 2rem;
+}
+
+/* Smart Alarm PIN ASSIGN Section */
+.smart-alarm-pin-section {
+    padding: 6rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    /* 기존 섹션과 구분 */
+}
+
+.pin-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    /* 이미지 1 : 내용 1.5 비율 */
+    gap: 4rem;
+    align-items: center;
+}
+
+.pin-image-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pin-image-area img {
+    max-width: 100%;
+    height: auto;
+}
+
+.pin-content-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.pin-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.pin-subtitle {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+}
+
+.pin-list-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 2열 배치 */
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 3px solid #69c4c9;
+    /* Cyan highlight border */
+}
+
+.pin-list-col {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pin-list-col li {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.pin-num {
+    font-weight: 700;
+    color: #374151;
+    width: 60px;
+    /* 번호 너비 고정 */
+}
+
+.pin-desc {
+    color: #4b5563;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .pin-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .pin-list-container {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* 3-Column Grid for Feature Lists (Communication Module) */
+.sogini-features-list.three-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.sogini-features-list.three-cols .sogini-feature-item {
+    margin-bottom: 0;
+    /* Remove default margin */
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    /* Stack number and text vertically if cleaner */
+    align-items: flex-start;
+    gap: 0.5rem;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sogini-features-list.three-cols .sogini-feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-color: #69c4c9;
+}
+
+.sogini-features-list.three-cols .sogini-feature-number {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+}
+
+.sogini-features-list.three-cols .sogini-feature-text h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.sogini-features-list.three-cols .sogini-feature-text p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #4b5563;
+    margin: 0;
+}
+
+@media (max-width: 1200px) {
+    .sogini-features-list.three-cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .sogini-features-list.three-cols {
+        grid-template-columns: 1fr;
+    }
+
+    .sogini-features-list.three-cols .sogini-feature-item {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* Specification Table Unit Column */
+.spec-table .spec-unit {
+    text-align: center;
+    color: #6b7280;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+/* Product Guide Value Underline & Spacing */
+.guide-code-container .code-value {
+    border-bottom: 3px solid #0891b2;
+    /* Cyan underline */
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0;
+}
+
+.guide-code-container .code-label.bottom {
+    margin-top: 0.5rem;
+}
+
+/* Communication Module Section Layout Modification */
+.communication-module-section .sogini-layout {
+    min-height: 50vh !important;
+}
+
+.sogini-features-bottom {
+    padding: 0 0 6rem 0;
+    background: #fff;
+}
+
+.communication-module-section .sogini-content-container {
+    padding-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .communication-module-section .sogini-layout {
+        min-height: auto !important;
+    }
+}
+
+/* Section Divider Styles */
+.section-divider {
+    padding: 4rem 0 3rem 0;
+    background: #f8fafc;
+}
+
+.divider-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+}
+
+.divider-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    padding: 0 1rem;
+    position: relative;
+}
+
+.divider-title::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .section-divider {
+        padding: 3rem 0 2rem 0;
+    }
+
+    .divider-title {
+        font-size: 1.5rem;
+    }
+
+    .divider-line {
+        display: none;
+    }
+}
+
+/* Visual Section Divider - Wave Design */
+.section-visual-divider {
+    width: 100%;
+    height: 120px;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    background: #fff;
+}
+
+.section-visual-divider svg {
+    display: block;
+    width: 100%;
+    height: 120px;
+}
+
+/* Communication Module Background */
+.communication-module-section {
+    background: #f8fafc !important;
+}
+
+.communication-module-section .sogini-left-panel,
+.communication-module-section .sogini-right-panel {
+    background: #f8fafc !important;
+}
+
+.sogini-features-bottom {
+    background: #f8fafc;
+}
+
+@media (max-width: 768px) {
+    .section-visual-divider {
+        height: 60px;
+    }
+
+    .section-visual-divider svg {
+        height: 60px;
+    }
+}
+
+/* 통신 모듈 섹션 상단 여백 추가 */
+.communication-module-section {
+    padding-top: 4rem;
+    margin-top: 4rem;
+}
+
+@media (max-width: 768px) {
+    .communication-module-section {
+        padding-top: 3rem;
+        margin-top: 3rem;
+    }
+}
+
+/* Reduce spacing between image and text for Communication Module */
+.communication-module-section .sogini-right-panel {
+    padding-left: 2rem;
+    /* Reduced from 5rem */
+}
+
+@media (max-width: 1024px) {
+    .communication-module-section .sogini-right-panel {
+        padding-left: 1.5rem;
+    }
+}
+
+/* Sogini AI Sub-text in Feature Cards */
+.sogini-features-list.three-cols .sogini-feature-text .sogini-sub-text {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* Ensure padding top for the features bottom container if needed */
+.sogini-features-bottom {
+    padding-top: 4rem;
+    /* Add top padding to separate from top section */
+}
+
+/* Sogini AI Conclusion Text */
+.sogini-conclusion {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sogini-conclusion p {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #e2e8f0;
+    margin: 0;
+    word-break: keep-all;
+}
+
+/* Light Mode Support for Conclusion */
+.sogini-custom-section.light-mode .sogini-conclusion {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sogini-custom-section.light-mode .sogini-conclusion p {
+    color: #334155;
+}
+
+/* Sogini Message Section Styles */
+.sogini-message-section {
+    padding: 6rem 0;
+    background: #020617;
+    color: #fff;
+    text-align: center;
+}
+
+.sogini-message-section .sogini-quote-box {
+    margin-bottom: 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sogini-message-section .sogini-footer-text {
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+}
+
+.sogini-message-section .sogini-conclusion {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 3rem;
+}
+
+/* Light Mode support for message section */
+.sogini-custom-section.light-mode+.sogini-message-section,
+.sogini-message-section.light-mode {
+    background: #fff;
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-quote-box blockquote {
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-footer-text {
+    color: #4b5563;
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-conclusion {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sogini-custom-section.light-mode+.sogini-message-section .sogini-conclusion p {
+    color: #334155;
+}
+
+/* Fix for nested message section in light mode */
+.sogini-custom-section.light-mode .sogini-message-section {
+    background: #fff;
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-quote-box blockquote {
+    color: #1e293b;
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-footer-text {
+    color: #4b5563;
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-conclusion {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sogini-custom-section.light-mode .sogini-message-section .sogini-conclusion p {
+    color: #334155;
+}
+
+/* Update background color to Light Gray for Sogini AI section */
+.sogini-custom-section.light-mode,
+.sogini-custom-section.light-mode .sogini-left-panel,
+.sogini-custom-section.light-mode .sogini-right-panel,
+.sogini-custom-section.light-mode .sogini-features-bottom,
+.sogini-custom-section.light-mode .sogini-message-section {
+    background: #f8fafc !important;
+}
+
+/* Ensure feature cards have white background to pop against gray */
+.sogini-custom-section.light-mode .sogini-features-list .sogini-feature-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+/* Remove bottom padding from features bottom area */
+.sogini-custom-section.light-mode .sogini-features-bottom {
+    padding-bottom: 0 !important;
+}
+
+/* Also ensure the next section (message section) doesn't have excessive top padding if needed */
+.sogini-custom-section.light-mode .sogini-message-section {
+    padding-top: 3rem;
+    /* Adjust if too tight, default was 6rem */
+}
+
+/* Innovation Section - White Background Mode */
+.sogini-custom-section.light-mode+.sogini-message-section+.sogini-innovation,
+.sogini-innovation {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border-top: none;
+}
+
+/* Titles and Headings */
+.sogini-innovation .sogini-innovation-title {
+    color: #1e293b !important;
+}
+
+.sogini-innovation .innovation-subtitle {
+    color: #334155 !important;
+}
+
+/* List Items */
+.sogini-innovation .innovation-list li {
+    color: #475569 !important;
+}
+
+/* Footer Text */
+.sogini-innovation .sogini-innovation-footer p {
+    color: #334155 !important;
+}
+
+/* Highlight Text */
+.sogini-innovation .highlight {
+    color: #2563eb !important;
+    /* Blue for visibility on white */
+}
+
+
+
+/* Benchmark Section - Light Gray Mode */
+.sogini-benchmark {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hide or adjust hero image if it conflicts with solid background */
+.sogini-benchmark .benchmark-hero-image {
+    display: none;
+    /* Hide dark background image for light mode consistency */
+}
+
+/* Benchmark Tiles/Cards */
+.benchmark-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+/* Titles and Text */
+.sogini-benchmark .sogini-title {
+    color: #1e293b !important;
+}
+
+.sogini-benchmark .benchmark-subtitle {
+    color: #64748b !important;
+}
+
+.benchmark-card h3 {
+    color: #1e293b !important;
+}
+
+.benchmark-card .benchmark-value {
+    color: #0f172a !important;
+}
+
+.benchmark-card .benchmark-desc {
+    color: #64748b !important;
+}
+
+/* Benchmark Icons */
+.benchmark-icon {
+    background: #f1f5f9 !important;
+    color: #2563eb !important;
+    border: 1px solid #e2e8f0;
+}
+
+/* Benchmark Footer - White Box Style */
+.sogini-benchmark .benchmark-footer {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 3rem;
+    margin-top: 4rem;
+}
+
+.sogini-benchmark .benchmark-footer p {
+    color: #334155 !important;
+    font-weight: 500;
+}
+
+/* Force Sogini Layout (Top Section) to be White */
+.sogini-custom-section.light-mode .sogini-layout,
+.sogini-custom-section.light-mode .sogini-layout .sogini-left-panel,
+.sogini-custom-section.light-mode .sogini-layout .sogini-right-panel {
+    background: #ffffff !important;
+}
+
+/* Ensure subsequent sections retain their light gray background if needed, or adjust accordingly */
+/* Currently the container has f8fafc, so setting this to white creates a split visual */
+
+/* Fix benchmark value visibility on white cards */
+.sogini-benchmark .benchmark-card .benchmark-value {
+    color: #0f172a !important;
+}
+
+/* Ensure highlight text is also visible */
+.sogini-benchmark .benchmark-card .benchmark-value .highlight {
+    color: #2563eb !important;
+}
+
+/* Vision Section Pills */
+.vision-pill {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.sogini-custom-section.light-mode .vision-pill {
+    background: #f8fafc;
+    color: #334155;
+}
+
+.vision-pill::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+/* AI On-Device Section */
+.ai-on-device-section {
+    padding-top: 4rem;
+    padding-bottom: 8rem;
+}
+
+.ai-infographic-mockup {
+    transition: all 0.3s ease;
+}
+
+.ai-infographic-mockup:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.custom-mode-table.spec-table th {
+    background: #1e40af;
+    color: #ffffff;
+    padding: 1rem;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.custom-mode-table.spec-table td {
+    padding: 1.2rem;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.specification-section .mode-table-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+/* AI Section Category Navigation */
+.ai-category-nav {
+    background: #f8fafc;
+    padding: 3rem 0;
+    margin-top: 2rem;
+}
+
+/* Vertical AI Intro Stack */
+.ai-intro-v-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem 0;
+}
+
+.ai-intro-text-center {
+    text-align: center;
+    max-width: 800px;
+}
+
+.ai-intro-text-center .sogini-title {
+    margin-bottom: 1.5rem;
+}
+
+.ai-intro-text-center .sensor-description {
+    font-size: 1.25rem;
+    line-height: 1.8;
+}
+
+/* Horizontal Category Buttons (1x4 Grid) */
+.ai-category-buttons-horizontal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Inline Category Buttons (Previous 2x2 Grid - Keeping for compatibility if needed) */
+.ai-category-buttons-inline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+}
+
+.category-btn-inline {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    min-height: 140px;
+}
+
+.category-btn-inline:hover {
+    transform: translateY(-4px);
+    border-color: #2563eb;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+}
+
+.category-btn-inline:active {
+    transform: translateY(-2px);
+}
+
+.category-btn-inline .category-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    transition: all 0.3s ease;
+}
+
+.category-btn-inline:hover .category-icon {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.category-btn-inline span {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    transition: color 0.3s ease;
+}
+
+.category-btn-inline:hover span {
+    color: #2563eb;
+}
+
+.category-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.category-btn {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.category-btn:hover {
+    transform: translateY(-4px);
+    border-color: #2563eb;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+}
+
+.category-btn:active {
+    transform: translateY(-2px);
+}
+
+.category-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover .category-icon {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.category-btn span {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    transition: color 0.3s ease;
+}
+
+.category-btn:hover span {
+    color: #2563eb;
+}
+
+/* Category Card Interactive */
+.category-card-interactive {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    text-align: center;
+}
+
+.category-card-interactive:hover {
+    transform: translateY(-8px);
+    border-color: #2563eb;
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+}
+
+.category-card-interactive .category-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.category-card-interactive .category-card-content h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+.category-card-interactive .category-card-content p {
+    font-size: 0.9375rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.category-card-interactive:hover .category-card-content h3 {
+    color: #2563eb;
+}
+
+/* AI Main Visual */
+.ai-main-visual {
+    width: 100%;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+}
+
+.ai-full-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    transition: transform 0.5s ease;
+}
+
+/* Mobile Response for Image Map
+   If the image visually stacks on mobile (unlikely for a single PNG, but if it shrinks),
+   the percentages still work perfectly. 
+*/
+
+.ai-full-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    /* Removed hover scale on parent image to avoid conflict with overlay hovers */
+    transition: transform 0.5s ease;
+}
+
+/* Optional: Slight zoom of background image when hovering an overlay? 
+   This is tricky without JS or complex sibling selectors. 
+   We stick to overlay highlighting for now. */
+
+/* AI Detail Sections */
+.ai-detail-section {
+    padding: 6rem 0;
+    background: #ffffff;
+}
+
+.ai-detail-section:nth-child(even) {
+    background: #f8fafc;
+}
+
+.ai-section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.ai-section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.ai-section-header p {
+    font-size: 1.25rem;
+    color: #64748b;
+}
+
+/* AI Cards Grid */
+.ai-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ai-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.ai-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08);
+    border-color: #2563eb;
+}
+
+.ai-card-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.ai-card:hover .ai-card-icon {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    transform: scale(1.05) rotate(5deg);
+}
+
+.ai-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.ai-card p {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+
+    .category-buttons,
+    .ai-category-buttons-horizontal {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ai-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .category-buttons,
+    .ai-category-buttons-horizontal {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .category-btn {
+        padding: 1.5rem 1rem;
+    }
+
+    .ai-category-buttons-inline {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .category-btn-inline {
+        padding: 1.5rem 1rem;
+        min-height: 120px;
+    }
+
+    .ai-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .ai-section-header h2 {
+        font-size: 2rem;
+    }
+
+    .ai-section-header p {
+        font-size: 1.125rem;
+    }
+
+    .ai-card {
+        padding: 2rem;
+    }
+
+    .subsection-title {
+        font-size: 1.75rem;
+    }
+
+    .intro-text {
+        font-size: 1.125rem;
+    }
+
+    .challenge-desc {
+        font-size: 1rem;
+    }
+
+    .tech-highlight-box {
+        padding: 2rem;
+    }
+
+    .tech-highlight-box h4 {
+        font-size: 1.25rem;
+    }
+
+    .tech-highlight-box p {
+        font-size: 1rem;
+    }
+
+    .expertise-card {
+        padding: 2rem;
+    }
+
+    .expertise-footer {
+        padding: 2rem;
+    }
+}
+
+/* Equipment AI Section Styles */
+.equipment-ai-section {
+    background: #ffffff;
+}
+
+.equipment-ai-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    padding: 5rem 0;
+    text-align: center;
+    color: #ffffff;
+}
+
+.section-main-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.section-main-subtitle {
+    font-size: 1.5rem;
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.technical-intro-block {
+    padding: 4rem 0 3rem;
+    text-align: center;
+}
+
+.intro-text {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: #1e293b;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.challenges-section {
+    padding: 3rem 0 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.subsection-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.challenge-desc {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 1.5rem;
+}
+
+.tech-term {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.tech-mechanism-section {
+    background: #f8fafc;
+    padding: 5rem 0;
+    margin: 3rem 0;
+}
+
+/* Feature Grid 6 Columns */
+.feature-grid-6col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 3rem 0 4rem;
+}
+
+.feature-item-compact {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-item-compact:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+    border-color: #2563eb;
+}
+
+.feature-icon-compact {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    margin: 0 auto 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.feature-item-compact:hover .feature-icon-compact {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.feature-item-compact h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.feature-item-compact p {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* Technical Highlights */
+.tech-highlights-section {
+    background: #0f172a;
+    padding: 5rem 0;
+    color: #ffffff;
+}
+
+.tech-highlight-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.tech-highlight-box:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(37, 99, 235, 0.3);
+    transform: translateY(-2px);
+}
+
+.tech-highlight-box h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-bottom: 1.25rem;
+}
+
+.tech-highlight-box p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.tech-highlight-box strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Expertise Section */
+.expertise-section {
+    padding: 5rem 0;
+    background: #f8fafc;
+}
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.expertise-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.expertise-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+    border-color: #2563eb;
+}
+
+.expertise-number {
+    position: absolute;
+    top: -1rem;
+    left: 2rem;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.expertise-card h4 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.expertise-card p {
+    font-size: 1.0625rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.expertise-footer {
+    background: #ffffff;
+    border: 2px solid #2563eb;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+}
+
+.expertise-footer p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #1e293b;
+    margin: 0;
+}
+
+.expertise-footer strong {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+/* Responsive Design for Equipment AI */
+@media (max-width: 1024px) {
+    .feature-grid-6col {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-main-title {
+        font-size: 2.25rem;
+    }
+
+    .section-main-subtitle {
+        font-size: 1.125rem;
+    }
+
+    .feature-grid-6col {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Vision AI Section Specific Styles */
+
+.vision-ai-section {
+    background: #ffffff;
+    padding: 6rem 0;
+}
+
+.vision-intro-block {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 5rem;
+}
+
+.vision-intro-block .intro-text {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    word-break: keep-all;
+}
+
+.vision-intro-block .intro-text strong {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.vision-intro-block .intro-text-sub {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #475569;
+    word-break: keep-all;
+}
+
+/* Tech Grid Layout */
+.vision-tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 6rem;
+}
+
+
+.vision-content-col {
+    padding: 1rem;
+}
+
+.vision-sub-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.vision-desc {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 1.5rem;
+    word-break: keep-all;
+}
+
+.vision-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+}
+
+.vision-feature-list li {
+    font-size: 1.0625rem;
+    color: #334155;
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.vision-feature-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+.vision-feature-list li strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* Vision Images */
+.vision-image-wrapper {
+    background: #f8fafc;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease;
+}
+
+.vision-image-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+}
+
+.vision-tech-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Conclusion Box */
+.vision-conclusion-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    border: 1px solid #bae6fd;
+}
+
+.vision-conclusion-box h3 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0369a1;
+    margin-bottom: 1.5rem;
+}
+
+.vision-conclusion-box p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #334155;
+    max-width: 800px;
+    margin: 0 auto;
+    word-break: keep-all;
+}
+
+.vision-benefit-tags {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.benefit-tag {
+    background: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    color: #0284c7;
+    box-shadow: 0 4px 6px rgba(2, 132, 199, 0.1);
+    font-size: 1rem;
+}
+
+.vision-final-text {
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .vision-tech-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .vision-tech-grid.reverse-mobile {
+        display: flex;
+        flex-direction: column-reverse;
+        /* Put image on top on mobile if desired, or keep structure */
+    }
+
+    .vision-tech-grid>.vision-image-col {
+        order: 2;
+        /* Image second on mobile default */
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .vision-tech-grid>.vision-content-col {
+        order: 1;
+        /* Content first on mobile default */
+    }
+
+    .vision-feature-list {
+        text-align: left;
+        display: inline-block;
+    }
+}
+
+@media (max-width: 768px) {
+    .vision-intro-block .intro-text {
+        font-size: 1.25rem;
+    }
+
+    .vision-sub-title {
+        font-size: 1.5rem;
+    }
+
+    .vision-conclusion-box {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .benefit-tag {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+}
+/* Reinforcement Learning AI Section Specific Styles */
+
+.rl-ai-section {
+    background: #f8fafc; /* Slightly different bg to distinguish */
+    padding: 6rem 0;
+}
+
+.rl-intro-block {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 5rem;
+}
+
+.rl-intro-block .intro-text {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    word-break: keep-all;
+}
+
+.rl-intro-block .intro-text strong {
+    color: #0ea5e9; /* Cyan/Blue for RL theme */
+    font-weight: 700;
+}
+
+.rl-intro-block .intro-text-sub {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #475569;
+    word-break: keep-all;
+}
+
+/* RL Tech Grid */
+.rl-tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 6rem;
+}
+
+.rl-content-col {
+    padding: 1rem;
+}
+
+.rl-sub-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.rl-desc {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 1.5rem;
+    word-break: keep-all;
+}
+
+/* RL Images */
+.rl-image-wrapper {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease;
+}
+
+.rl-image-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(14, 165, 233, 0.1); /* Cyan shadow hint */
+}
+
+.rl-tech-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* RL Conclusion Box */
+.rl-conclusion-box {
+    background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); /* Cyan gradient */
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    border: 1px solid #a5f3fc;
+}
+
+.rl-conclusion-box h3 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0891b2;
+    margin-bottom: 1.5rem;
+}
+
+.rl-conclusion-box p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #334155;
+    max-width: 800px;
+    margin: 0 auto;
+    word-break: keep-all;
+}
+
+.rl-benefit-tags {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.rl-benefit-tags .benefit-tag {
+    background: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    color: #0891b2;
+    box-shadow: 0 4px 6px rgba(8, 145, 178, 0.1);
+    font-size: 1rem;
+}
+
+.rl-final-text {
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 1.5rem;
+}
+
+/* Responsive Design for RL */
+@media (max-width: 1024px) {
+    .rl-tech-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .rl-tech-grid.reverse-mobile {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+    
+    .rl-tech-grid > .rl-image-col {
+        order: 2;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .rl-tech-grid > .rl-content-col {
+        order: 1;
+    }
+}

@@ -17,7 +17,7 @@ import ContactSection from '../components/ContactSection';
 
 function ProductsPageContent() {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState('sogini-ai');
+  const [activeTab, setActiveTab] = useState('ai');
   const [isTabsVisible, setIsTabsVisible] = useState(true);
   const lastScrollY = useRef(0);
 
@@ -31,10 +31,17 @@ function ProductsPageContent() {
         if (hash) {
           const element = document.querySelector(hash);
           if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+            const headerOffset = 100;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
           }
         }
-      }, 100);
+      }, 300); // Increased timeout to ensure content is rendered
     }
   }, [searchParams]);
 

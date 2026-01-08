@@ -6,20 +6,19 @@ const HWSection = () => {
     return (
         <>
             <AIOnDeviceSection />
-            <section id="hw-section" className="sogini-custom-section light-mode" style={{ scrollMarginTop: '100px' }}>
-                <div className="sogini-layout">
+            <section id="hw-section" className="sogini-custom-section light-mode" style={{ scrollMarginTop: '100px', backgroundColor: '#ffffff' }}>
+                <div className="sogini-layout" style={{ backgroundColor: '#ffffff' }}>
                     {/* 왼쪽 이미지 영역 */}
                     <div className="sogini-left-panel" style={{ flex: '1.5' }}>
                         <div className="sogini-image-wrapper sensor-mode" style={{ width: '80%', margin: '0 auto', backgroundColor: '#FFFFFF', borderRadius: '20px', padding: '2rem' }}>
-                            <img src="./sensor_white2.png" alt="Smart Vibration Sensor" />
-                            {/* <div className="sogini-image-overlay"></div> */}
+                            <img src="/sensor_white2.png" alt="Smart Vibration Sensor" />
                         </div>
                     </div>
 
                     {/* 오른쪽 콘텐츠 영역 */}
                     <div className="sogini-right-panel" style={{ flex: '1' }}>
                         <div className="sogini-content-container">
-                            <h2 className="sogini-title">스마트 진동 센서</h2>
+                            <h2 className="sogini-title">스마트 센서</h2>
                             <div className="sensor-description">
                                 <strong>High-Precision Data Acquisition</strong>
                                 <br />
@@ -70,7 +69,12 @@ const HWSection = () => {
 
                         {/* Detail Grid 1: Structure */}
                         <div className="vision-tech-grid">
-                            <div className="vision-content-col">
+                            <div className="vision-image-col">
+                                <div className="vision-image-wrapper">
+                                    <img src="/smart_sensor_structure_v4.png" alt="Advanced Rectangular Sensor with Energy Connectivity" className="vision-tech-img" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }} />
+                                </div>
+                            </div>
+                            <div className="vision-content-col" style={{ textAlign: 'center' }}>
                                 <h3 className="vision-sub-title">산업용 내구성 설계</h3>
                                 <p className="vision-desc">
                                     거친 현장 환경에서도 견딜 수 있도록 <strong>IP67 등급</strong>의 방수·방진 하우징을 적용했습니다.
@@ -82,11 +86,6 @@ const HWSection = () => {
                                     <li><strong>MEMS Chip:</strong> 초소형 고정밀 반도체 센서 탑재</li>
                                 </ul>
                             </div>
-                            <div className="vision-image-col">
-                                <div className="vision-image-wrapper">
-                                    <img src="/smart_sensor_structure.png" alt="Sensor Internal Structure" className="vision-tech-img" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }} />
-                                </div>
-                            </div>
                         </div>
 
                         {/* Detail Grid 2: Sensing & Transmission */}
@@ -96,7 +95,7 @@ const HWSection = () => {
                                     <img src="/smart_sensor_sensing.png" alt="Vibration Sensing Visualization" className="vision-tech-img" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }} />
                                 </div>
                             </div>
-                            <div className="vision-content-col">
+                            <div className="vision-content-col" style={{ textAlign: 'center' }}>
                                 <h3 className="vision-sub-title">정밀 진동 감지 및 데이터 전송</h3>
                                 <p className="vision-desc">
                                     모터와 베어링에서 발생하는 비정상적인 진동 패턴을 <strong>X, Y, Z 3축</strong>으로 입체적으로 분석합니다.

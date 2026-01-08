@@ -74,7 +74,12 @@ const CommunicationModuleSection = () => {
 
                         {/* Detail Grid 1: Hub */}
                         <div className="vision-tech-grid">
-                            <div className="vision-content-col">
+                            <div className="vision-image-col">
+                                <div className="vision-image-wrapper">
+                                    <img src="/comm_module_hub.png" alt="Multi-Channel Connectivity Hub" className="vision-tech-img" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }} />
+                                </div>
+                            </div>
+                            <div className="vision-content-col" style={{ textAlign: 'center' }}>
                                 <h3 className="vision-sub-title">모든 센서를 연결하는 통합 허브</h3>
                                 <p className="vision-desc">
                                     서로 다른 규격의 산업용 센서들을 하나의 모듈에 연결하십시오.
@@ -86,11 +91,6 @@ const CommunicationModuleSection = () => {
                                     <li><strong>Universal Input:</strong> 다양한 아날로그 신호 규격 완벽 지원</li>
                                 </ul>
                             </div>
-                            <div className="vision-image-col">
-                                <div className="vision-image-wrapper">
-                                    <img src="/comm_module_hub.png" alt="Multi-Channel Connectivity Hub" className="vision-tech-img" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }} />
-                                </div>
-                            </div>
                         </div>
 
                         {/* Detail Grid 2: Architecture */}
@@ -100,7 +100,7 @@ const CommunicationModuleSection = () => {
                                     <img src="/comm_module_architecture.png" alt="Signal Processing Architecture" className="vision-tech-img" style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }} />
                                 </div>
                             </div>
-                            <div className="vision-content-col">
+                            <div className="vision-content-col" style={{ textAlign: 'center' }}>
                                 <h3 className="vision-sub-title">하이브리드 신호 변환 기술</h3>
                                 <p className="vision-desc">
                                     아날로그 신호를 <strong>고해상도 디지털 데이터</strong>로 실시간 변환(ADC)하여 네트워크로 전송합니다.

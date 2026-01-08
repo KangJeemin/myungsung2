@@ -23,13 +23,13 @@ export const banners: BannerContent[] = [
             title: '인공지능 솔루션',
             description: '명성에이엔티의 AI 기술로 스마트 제조의 미래를 선도합니다.',
             btn: 'AI 솔루션 보기',
-            link: '/products?tab=sogini-ai#predictive-ai'
+            link: '/products?tab=ai#ai-tech-section'
         },
         en: {
             title: 'Artificial Intelligence Solutions',
             description: 'Lead the future of smart manufacturing with Myungsung E&T\'s AI technology.',
             btn: 'View AI Solutions',
-            link: '/products?tab=sogini-ai#predictive-ai'
+            link: '/products?tab=ai#ai-tech-section'
         }
     },
 
@@ -40,13 +40,13 @@ export const banners: BannerContent[] = [
             title: '예지보전',
             description: '설비 고장을 사전에 예측하여 가동 중단 없는 최적의 제조 환경을 제공합니다.',
             btn: '예지보전 솔루션',
-            link: '/products?tab=sogini-ai#predictive-ai'
+            link: '/products?tab=sogini-ai#sogini-view'
         },
         en: {
             title: 'AI Predictive Maintenance',
             description: 'Predict equipment failures in advance to provide an optimal manufacturing environment with zero downtime.',
             btn: 'Predictive Maintenance',
-            link: '/products?tab=sogini-ai#predictive-ai'
+            link: '/products?tab=sogini-ai#sogini-view'
         }
     },
 
@@ -76,13 +76,13 @@ export const banners: BannerContent[] = [
             title: '비전 검사',
             description: '딥러닝 기반 비전 기술로 미세한 결함까지 완벽하게 감지합니다.',
             btn: '비전 시스템 보기',
-            link: '/products'
+            link: '/products?tab=vision#machine-vision'
         },
         en: {
             title: 'AI Vision Inspection',
             description: 'Perfectly detect even minute defects with deep learning-based vision technology.',
             btn: 'View Vision System',
-            link: '/products'
+            link: '/products?tab=vision#machine-vision'
         }
     },
 
@@ -93,13 +93,13 @@ export const banners: BannerContent[] = [
             title: '전기/자동제어 솔루션',
             description: '통합 설비 관리 시스템으로 공장 운영의 효율성을 극대화합니다.',
             btn: '플랜트 솔루션',
-            link: '/products'
+            link: '/products?tab=electric#electric-control-section'
         },
         en: {
             title: 'Smart Plant Management',
             description: 'Maximize factory operation efficiency with integrated facility management system.',
             btn: 'Plant Solutions',
-            link: '/products'
+            link: '/products?tab=electric#electric-control-section'
         }
     },
 ];

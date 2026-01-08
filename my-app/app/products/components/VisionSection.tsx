@@ -7,7 +7,7 @@ const VisionSection = () => {
             <section id="machine-vision" className="sogini-custom-section light-mode" style={{ scrollMarginTop: '100px', backgroundColor: '#ffffff' }}>
                 <div className="sogini-layout" style={{ flexDirection: 'column', minHeight: 'auto' }}>
                     {/* 상단 타이틀 영역 */}
-                    <div className="sogini-right-panel" style={{ width: '100%', padding: '6rem 2rem 2rem 2rem', justifyContent: 'center', textAlign: 'center' }}>
+                    <div className="sogini-right-panel" style={{ width: '100%', padding: '4rem 2rem 2.5rem 2rem', justifyContent: 'center', textAlign: 'center' }}>
                         <div className="sogini-content-container" style={{ margin: '0 auto', textAlign: 'center' }}>
                             <h2 className="sogini-title" style={{ marginBottom: '2rem' }}>Machine Vision</h2>
                             <div className="sensor-description" style={{ margin: '0 auto', maxWidth: '800px' }}>
@@ -21,20 +21,20 @@ const VisionSection = () => {
                     </div>
 
                     {/* 메인 이미지 영역 */}
-                    <div className="sogini-left-panel" style={{ width: '100%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 0 6rem 0' }}>
+                    <div className="sogini-left-panel" style={{ width: '100%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 0 1rem 0' }}>
                         <div className="sogini-image-wrapper" style={{
-                            maxWidth: '900px',
-                            width: '90%',
-                            height: 'auto',
+                            maxWidth: '1200px',
+                            width: '100%',
+                            height: '480px',
                             background: '#fff',
                             boxShadow: '0 20px 50px rgba(0,0,0,0.08)',
-                            borderRadius: '32px',
+                            borderRadius: '24px',
                             overflow: 'hidden'
                         }}>
                             <img
                                 src="/vision_main_v3.png"
                                 alt="Advanced AI Machine Vision System"
-                                style={{ width: '100%', height: 'auto', objectFit: 'contain' }}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                         </div>
                     </div>
@@ -76,9 +76,13 @@ const VisionSection = () => {
                             <h2 style={{ color: '#0f172a' }}>딥러닝 기반 이상 탐지 아키텍처</h2>
                             <p style={{ color: '#64748b' }}>Explainable AI (XAI) for Industrial Quality Control</p>
                         </div>
-
+                        <div className="vision-image-col" style={{ marginBottom: '4rem' }}>
+                            <div className="vision-image-wrapper">
+                                <img src="/vision_ai_logic_v7.png" alt="Deep Learning Anomaly Detection Architecture" className="vision-tech-img" style={{ boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }} />
+                            </div>
+                        </div>
                         <div className="vision-tech-grid" style={{ gap: '6rem', alignItems: 'center' }}>
-                            <div className="vision-content-col">
+                            <div className="vision-content-col" style={{ textAlign: 'center' }}>
                                 <h3 className="vision-sub-title">설명 가능한 인공지능 (XAI) 기술</h3>
                                 <p className="vision-desc">
                                     단순히 '불량' 판정만을 내리는 블랙박스 모델이 아닙니다. <br />
@@ -90,11 +94,7 @@ const VisionSection = () => {
                                     <li><strong>Heatmap Visualization:</strong> 결함 부위의 실시간 하이라이트 표시</li>
                                 </ul>
                             </div>
-                            <div className="vision-image-col">
-                                <div className="vision-image-wrapper">
-                                    <img src="/vision_ai_logic.png" alt="AI Vision Heatmap Logic" className="vision-tech-img" style={{ boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }} />
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -102,7 +102,7 @@ const VisionSection = () => {
                 {/* 주요 적용 사례 (Application Cases) */}
                 <div className="sogini-innovation" style={{ background: '#f8fafc', padding: '3rem 0' }}>
                     <div className="container">
-                        <h2 className="sogini-innovation-title" style={{ color: '#0f172a', marginBottom: '4rem' }}>산업 현장 적용 사례</h2>
+                        <h2 className="sogini-innovation-title" style={{ color: '#0f172a', marginBottom: '4rem', textAlign: 'center' }}>산업 현장 적용 사례</h2>
 
                         <div className="sogini-innovation-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: '4rem' }}>
                             {/* 사례 1: 바이알 용기 */}
